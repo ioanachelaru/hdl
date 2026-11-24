@@ -27,6 +27,10 @@ on:
       - '.copyright-config.yml'
       - '.github/licenses/**'
 
+permissions:
+  contents: read
+  pull-requests: write   # post the results as a PR comment
+
 jobs:
   copyright_license_check:
     runs-on: ubuntu-latest
@@ -37,7 +41,7 @@ jobs:
           fetch-depth: 0
 
       - name: Check copyright and license headers
-        uses: analogdevicesinc/shared-actions/copyright-license-check@main
+        uses: analogdevicesinc/shared-actions/copyright-license-check@copyrights-pr-comment
         with:
           file-extensions: 'v,sv,vhd,tcl,ttcl,pl,xdc,sdc,mk,Makefile'
           license-pattern: ''
@@ -47,3 +51,4 @@ jobs:
           full-scan: ${{ github.event_name == 'workflow_dispatch' }}
           fail-on-missing: ${{ github.event_name != 'workflow_dispatch' }}
           scan-path: ${{ inputs.scan-path || '.' }}
+          pr-comment: true
