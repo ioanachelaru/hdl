@@ -8,8 +8,8 @@
 
     <title>JESD204B/C Link Receive Peripheral &#8212; HDL  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/app.min.css?v=6cfc7fee" />
-    <script async="async" src="../../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="stylesheet" type="text/css" href="../../../_static/app.min.css?v=ee5f9556" />
+    <script async="async" src="../../../_static/app.umd.js?v=caf7608a"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <link rel="icon" href="../../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../../genindex/" />
@@ -806,7 +806,7 @@ peripheral.</p></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">VERSION</span></code></td>
 <td class="description bold"><section>
-<p>Version of the peripheral. Follows semantic versioning. Current version 1.03.a.</p>
+<p>Version of the peripheral. Follows semantic versioning. Current version 1.08.a.</p>
 </section>
 </td>
 </tr>
@@ -821,7 +821,7 @@ peripheral.</p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[15:8]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">VERSION_MINOR</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
-<td class="default"><code class="docutils literal notranslate"><span class="pre">0x03</span></code></td>
+<td class="default"><code class="docutils literal notranslate"><span class="pre">0x08</span></code></td>
 <td class="description"><p></p></td>
 </tr>
 <tr class="row-even"><td colspan="2"><p></p></td>
@@ -1204,19 +1204,20 @@ Available starting from version 1.07.a;</p>
 </td>
 </tr>
 <tr class="row-odd"><td colspan="2"><p></p></td>
-<td><code class="docutils literal notranslate"><span class="pre">[31:10]</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">[31:8]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x000000</span></code></td>
 <td class="description"><p></p></td>
 </tr>
 <tr class="row-even"><td colspan="2"><p></p></td>
-<td><code class="docutils literal notranslate"><span class="pre">[9:0]</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">[7:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">SYSREF_LMFC_OFFSET</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
-<td class="default"><code class="docutils literal notranslate"><span class="pre">0x000</span></code></td>
+<td class="default"><code class="docutils literal notranslate"><span class="pre">0x00</span></code></td>
 <td class="description"><section>
-<p>Offset between SYSREF event and internal LMFC event in octets.</p>
+<p>Offset between SYSREF event and internal LMFC event, in device clock cycles
+(beats of the transport layer data path width).</p>
 </section>
 </td>
 </tr>
@@ -1327,13 +1328,25 @@ In 64B/66B mode represents the number of octets per extended multiblock.</p>
 </td>
 </tr>
 <tr class="row-odd"><td colspan="2"><p></p></td>
-<td><code class="docutils literal notranslate"><span class="pre">[31:2]</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">[31:4]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
-<td class="default"><code class="docutils literal notranslate"><span class="pre">0x00000000</span></code></td>
+<td class="default"><code class="docutils literal notranslate"><span class="pre">0x0000000</span></code></td>
 <td class="description"><p></p></td>
 </tr>
 <tr class="row-even"><td colspan="2"><p></p></td>
+<td><code class="docutils literal notranslate"><span class="pre">[3:2]</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">HEADER_MODE</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
+<td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
+<td class="description"><section>
+<p>Sync header usage (0 = CRC-12, 1 = CRC-3, 2 = FEC, 3 = stand-alone command channel).
+CRC-3 and the command channel are not implemented. FEC requires the core to be built
+with ENABLE_FEC=1. Valid for 64B/66B link. Available starting from version 1.08.a;</p>
+</section>
+</td>
+</tr>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[1]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">CHAR_REPLACEMENT_DISABLE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1344,7 +1357,7 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">DESCRAMBLER_DISABLE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1354,7 +1367,7 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x86</span></code></td>
+<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x86</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x218</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">MULTI_LINK_DISABLE</span></code></td>
 <td class="description bold"><section>
@@ -1363,7 +1376,7 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[n]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">LINK_DISABLEn</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1374,7 +1387,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x87</span></code></td>
+<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x87</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x21c</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LINK_CONF4</span></code></td>
 <td class="description bold"><section>
@@ -1382,14 +1395,14 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:8]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x000000</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[7:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">TPL_BEATS_PER_MULTIFRAME</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1401,7 +1414,7 @@ Available starting from version 1.07.a;</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x90</span></code></td>
+<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x90</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x240</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LINK_CONF2</span></code></td>
 <td class="description bold"><section>
@@ -1409,14 +1422,14 @@ Available starting from version 1.07.a;</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:17]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0000</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[16]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">BUFFER_EARLY_RELEASE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1426,31 +1439,31 @@ Available starting from version 1.07.a;</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[15:10]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x00</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[9:2]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">BUFFER_DELAY</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x00</span></code></td>
 <td class="description"><section>
-<p>Buffer release opportunity offset from LMFC.</p>
+<p>Buffer release opportunity offset from LMFC, in device clock cycles.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[1:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x91</span></code></td>
+<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x91</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x244</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LINK_CONF3</span></code></td>
 <td class="description bold"><section>
@@ -1458,14 +1471,36 @@ Available starting from version 1.07.a;</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
-<td><code class="docutils literal notranslate"><span class="pre">[31:15]</span></code></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
+<td><code class="docutils literal notranslate"><span class="pre">[31:17]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
-<td class="default"><code class="docutils literal notranslate"><span class="pre">0x00000</span></code></td>
+<td class="default"><code class="docutils literal notranslate"><span class="pre">0x0000</span></code></td>
 <td class="description"><p></p></td>
 </tr>
+<tr class="row-even"><td colspan="2"><p></p></td>
+<td><code class="docutils literal notranslate"><span class="pre">[16]</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">MASK_FEC_TRAPPED_ERROR</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
+<td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
+<td class="description"><section>
+<p>If set, FEC multiblocks with a corrected (trapped) error burst are not counted.
+Valid for 64B/66B link with FEC. Available starting from version 1.08.a;</p>
+</section>
+</td>
+</tr>
 <tr class="row-odd"><td colspan="2"><p></p></td>
+<td><code class="docutils literal notranslate"><span class="pre">[15]</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">MASK_FEC_UNTRAPPED_ERROR</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
+<td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
+<td class="description"><section>
+<p>If set, FEC multiblocks with an uncorrectable (untrapped) error are not counted.
+Valid for 64B/66B link with FEC. Available starting from version 1.08.a;</p>
+</section>
+</td>
+</tr>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[14]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">MASK_INVALID_HEADER</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1476,18 +1511,18 @@ Valid for 64B/66B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[13]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">MASK_UNEXPECTED_EOMB</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="description"><section>
 <p>If set, unexpected end of multiblock errors are not counted;
-Valid for 64B/66B encoder.</p>
+Valid for 64B/66B encoder. Never reported when HEADER_MODE is FEC.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[12]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">MASK_UNEXPECTED_EOEMB</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1498,7 +1533,7 @@ Valid for 64B/66B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[11]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">MASK_CRC_MISMATCH</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1509,7 +1544,7 @@ Valid for 64B/66B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[10]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">MASK_UNEXPECTEDK</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1520,7 +1555,7 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[9]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">MASK_NOTINTABLE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1531,7 +1566,7 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[8]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">MASK_DISPERR</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1542,14 +1577,14 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[7:1]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x00</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESET_COUNTER</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RW</span></code></td>
@@ -1559,7 +1594,7 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xa0</span></code></td>
+<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xa0</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x280</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LINK_STATUS</span></code></td>
 <td class="description bold"><section>
@@ -1567,14 +1602,14 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:2]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x00000000</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[1:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">STATUS_STATE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">ROV</span></code></td>
@@ -1601,7 +1636,7 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc0</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
+<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc0</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x300</span> <span class="pre">+</span> <span class="pre">0x20*n</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LANEn_STATUS</span></code></td>
 <td class="description bold"><section>
@@ -1609,14 +1644,14 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:11]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x000000</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[10:8]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">EMB_STATE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1634,14 +1669,14 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[7:6]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[5]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">ILAS_READY</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">ROV</span></code></td>
@@ -1651,7 +1686,7 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[4]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">IFS_READY</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">ROV</span></code></td>
@@ -1661,14 +1696,14 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[3:2]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[1:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">CGS_STATE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">ROV</span></code></td>
@@ -1678,7 +1713,7 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc1</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
+<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc1</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x304</span> <span class="pre">+</span> <span class="pre">0x20*n</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LANEn_LATENCY</span></code></td>
 <td class="description bold"><section>
@@ -1686,14 +1721,14 @@ Valid for 8B/10B encoder.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:14]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x00000</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[13:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">LATENCY</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">ROV</span></code></td>
@@ -1706,7 +1741,7 @@ Its max value is KxF octets.  Where LEMC period = KxF/8 link clock periods.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc2</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
+<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc2</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x308</span> <span class="pre">+</span> <span class="pre">0x20*n</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LANEn_ERROR_STATISTICS</span></code></td>
 <td class="description bold"><section>
@@ -1714,18 +1749,18 @@ Its max value is KxF octets.  Where LEMC period = KxF/8 link clock periods.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">ERROR_REGISTER</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x00000000</span></code></td>
 <td class="description"><section>
 <p>This register shows the number of total errors for this lane. Errors counted depend on the configuration
-in LINK_CONF3. It must always be manually reset.</p>
+in LINK_CONF3. It is cleared when the link enters the DATA state and can be reset manually through LINK_CONF3.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc3</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
+<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc3</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x30c</span> <span class="pre">+</span> <span class="pre">0x20*n</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LANEn_LANE_FRAME_ALIGN_ERR_CNT</span></code></td>
 <td class="description bold"><section>
@@ -1733,7 +1768,7 @@ in LINK_CONF3. It must always be manually reset.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[7:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">ERROR_REGISTER</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1743,7 +1778,7 @@ in LINK_CONF3. It must always be manually reset.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc4</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
+<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc4</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x310</span> <span class="pre">+</span> <span class="pre">0x20*n</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LANEn_ILAS0</span></code></td>
 <td class="description bold"><section>
@@ -1752,14 +1787,14 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:28]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[27:24]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">BID</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1769,7 +1804,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[23:16]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">DID</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1779,14 +1814,14 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[15:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0000</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc5</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
+<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc5</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x314</span> <span class="pre">+</span> <span class="pre">0x20*n</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LANEn_ILAS1</span></code></td>
 <td class="description bold"><section>
@@ -1795,14 +1830,14 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:29]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[28:24]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">K</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1812,7 +1847,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[23:16]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">F</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1822,7 +1857,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[15]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">SCR</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1832,14 +1867,14 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[14:13]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[12:8]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">L</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1849,14 +1884,14 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[7:5]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[4:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">LID</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1866,7 +1901,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc6</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
+<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc6</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x318</span> <span class="pre">+</span> <span class="pre">0x20*n</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LANEn_ILAS2</span></code></td>
 <td class="description bold"><section>
@@ -1875,7 +1910,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:29]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">JESDV</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1885,7 +1920,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[28:24]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">S</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1895,7 +1930,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[23:21]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">SUBCLASSV</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1905,7 +1940,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[20:16]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">NP</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1915,7 +1950,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[15:14]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">CS</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1925,14 +1960,14 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[13]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[12:8]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">N</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1942,7 +1977,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[7:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">M</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1952,7 +1987,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc7</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
+<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0xc7</span> <span class="pre">+</span> <span class="pre">0x8*n</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x31c</span> <span class="pre">+</span> <span class="pre">0x20*n</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">LANEn_ILAS3</span></code></td>
 <td class="description bold"><section>
@@ -1961,7 +1996,7 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:24]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">FCHK</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1971,14 +2006,14 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[23:8]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0000</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[7]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">HD</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -1988,14 +2023,14 @@ Where n is from 0 to 31.</p>
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[6:5]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><code class="docutils literal notranslate"><span class="pre">0x0</span></code></td>
 <td class="description"><p></p></td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[4:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">CF</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>

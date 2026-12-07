@@ -8,8 +8,8 @@
 
     <title>AXI ADXCVR &#8212; HDL  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=6cfc7fee" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -698,7 +698,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><p></p></td>
 <td class="description"><section>
-<p>After setting the RESETN bit above, wait for this bit to set. If set, indicates successful link activation.</p>
+<p>After setting the RESETN bit above, wait for this bit to set. Set while every condition in STATUS_32 holds and has held for 16 consecutive register clock cycles; cleared while RESETN is clear, during the reset sequence and whenever one of those conditions is lost.</p>
 </section>
 </td>
 </tr>
@@ -711,7 +711,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </td>
 </tr>
 <tr class="row-even"><td colspan="2"><p></p></td>
-<td><code class="docutils literal notranslate"><span class="pre">[31:NUM_OF_LANES+1]</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">[31:NUM_OF_LANES+2]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
 <td class="default"><p></p></td>
@@ -721,6 +721,16 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </td>
 </tr>
 <tr class="row-odd"><td colspan="2"><p></p></td>
+<td><code class="docutils literal notranslate"><span class="pre">[NUM_OF_LANES+1]</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">LINK_PLL_LOCKED</span></code></td>
+<td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
+<td class="default"><p></p></td>
+<td class="description"><section>
+<p>Lock of the PLL generating the link clock outside the transceiver (gearbox mode with an external PHY). Reads 1 when there is no such PLL. Part of the STATUS condition.</p>
+</section>
+</td>
+</tr>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[NUM_OF_LANES]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">UP_PLL_LOCKED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -730,7 +740,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[NUM_OF_LANES-1:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">CHANNEL_N_READY</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -740,7 +750,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x7</span></code></td>
+<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x7</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x1c</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">FPGA_INFO</span></code></td>
 <td class="description bold"><section>
@@ -748,7 +758,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:24]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">FPGA_TECHNOLOGY</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -758,7 +768,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[23:16]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">FPGA_FAMILY</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -768,7 +778,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[15:8]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">SPEED_GRADE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -778,7 +788,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[7:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">DEV_PACKAGE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -788,7 +798,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x9</span></code></td>
+<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x9</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x24</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">GENERIC_INFO</span></code></td>
 <td class="description bold"><section>
@@ -796,7 +806,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[31:28]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -806,7 +816,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[27:24]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">XCVR_TYPE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -816,7 +826,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[23:12]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -826,7 +836,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[11:9]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RESERVED</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -836,7 +846,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td colspan="2"><p></p></td>
+<tr class="row-even"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[8]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">TX_OR_RX_N</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -846,7 +856,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[7:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">NUM_OF_LANES</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
@@ -856,7 +866,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-odd"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x50</span></code></td>
+<tr class="row-even"><td class="bold"><code class="docutils literal notranslate"><span class="pre">0x50</span></code></td>
 <td class="bold"><code class="docutils literal notranslate"><span class="pre">0x140</span></code></td>
 <td class="bold" colspan="4"><code class="docutils literal notranslate"><span class="pre">FPGA_VOLTAGE</span></code></td>
 <td class="description bold"><section>
@@ -864,7 +874,7 @@ Connect logical port <code class="docutils literal notranslate"><span class="pre
 </section>
 </td>
 </tr>
-<tr class="row-even"><td colspan="2"><p></p></td>
+<tr class="row-odd"><td colspan="2"><p></p></td>
 <td><code class="docutils literal notranslate"><span class="pre">[15:0]</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">FPGA_VOLTAGE</span></code></td>
 <td><code class="docutils literal notranslate"><span class="pre">RO</span></code></td>
